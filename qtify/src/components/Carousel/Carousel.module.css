@@ -1,9 +1,22 @@
 .wrapper {
   position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.wrapper :global(.swiper) {
+  width: 100%;
+}
+
+.wrapper :global(.swiper-wrapper) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
 }
 
 .slide {
-  width: auto !important;
+  flex: 0 0 auto;
+  width: 159px !important;
 }
 
 .navBtn {
@@ -26,9 +39,9 @@
 }
 
 .leftBtn {
-  left: -14px;
+  left: 6px;
 }
 
 .rightBtn {
-  right: -14px;
+  right: 6px;
 }

@@ -14,6 +14,8 @@ function Carousel({ data = [], renderComponent }) {
         spaceBetween={20}
         slidesPerView="auto"
         slidesPerGroup={2}
+        observer
+        observeParents
         allowTouchMove
       >
         <CarouselLeftNavigation />
