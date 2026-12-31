@@ -1,0 +1,34 @@
+.wrapper {
+  position: relative;
+}
+
+.slide {
+  width: auto !important;
+}
+
+.navBtn {
+  position: absolute;
+  top: 85px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-black);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.leftBtn {
+  left: -14px;
+}
+
+.rightBtn {
+  right: -14px;
+}
