@@ -8,15 +8,20 @@ function Filters({ genres = [], selectedTabIndex, onChange }) {
       <Tabs
         value={selectedTabIndex}
         onChange={onChange}
+        aria-label="song genre filters"
         TabIndicatorProps={{
-          style: { backgroundColor: "var(--color-primary)", height: "3px" },
+          style: {
+            backgroundColor: "var(--color-primary)",
+            height: "4px",
+            borderRadius: "2px",
+          },
         }}
-        textColor="inherit"
       >
         {genres.map((genre) => (
           <Tab
             key={genre.key || genre.label}
             label={genre.label}
+            disableRipple
             className={styles.tab}
           />
         ))}

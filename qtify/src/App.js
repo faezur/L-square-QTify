@@ -42,11 +42,15 @@ function App() {
     loadAll();
   }, []);
 
-  const activeGenreKey = genres[selectedTabIndex]?.key || "all";
-  const filteredSongs =
-    activeGenreKey === "all"
-      ? songs
-      : songs.filter((song) => song.genre?.key === activeGenreKey);
+  const activeGenre = genres[selectedTabIndex];
+const filteredSongs =
+  !activeGenre || activeGenre.key === "all"
+    ? songs
+    : songs.filter(
+        (song) =>
+          song.genre?.key?.toLowerCase() === activeGenre.key?.toLowerCase() ||
+          song.genre?.label?.toLowerCase() === activeGenre.label?.toLowerCase()
+      );
 
   return (
     <div className="App">

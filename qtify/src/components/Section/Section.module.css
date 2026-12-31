@@ -26,3 +26,11 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(159px, 1fr));
+  gap: 24px;
+  align-items: start;
+  justify-items: center;
+}
