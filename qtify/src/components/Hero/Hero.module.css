@@ -1,0 +1,19 @@
+.hero {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  min-height: 270px;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.hero h1 {
+  margin: 4px 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+}
