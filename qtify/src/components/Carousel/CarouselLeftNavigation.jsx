@@ -8,10 +8,14 @@ function CarouselLeftNavigation() {
 
   useEffect(() => {
     if (!swiper) return;
-    const handleChange = () => setIsBeginning(swiper.isBeginning);
-    handleChange();
-    swiper.on("slideChange", handleChange);
-    return () => swiper.off("slideChange", handleChange);
+    const sync = () => setIsBeginning(swiper.isBeginning);
+    sync();
+    swiper.on("init", sync);
+    swiper.on("slideChange", sync);
+    return () => {
+      swiper.off("init", sync);
+      swiper.off("slideChange", sync);
+    };
   }, [swiper]);
 
   if (isBeginning) return null;

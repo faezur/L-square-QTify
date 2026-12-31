@@ -8,10 +8,14 @@ function CarouselRightNavigation() {
 
   useEffect(() => {
     if (!swiper) return;
-    const handleChange = () => setIsEnd(swiper.isEnd);
-    handleChange();
-    swiper.on("slideChange", handleChange);
-    return () => swiper.off("slideChange", handleChange);
+    const sync = () => setIsEnd(swiper.isEnd);
+    sync();
+    swiper.on("init", sync);
+    swiper.on("slideChange", sync);
+    return () => {
+      swiper.off("init", sync);
+      swiper.off("slideChange", sync);
+    };
   }, [swiper]);
 
   if (isEnd) return null;
